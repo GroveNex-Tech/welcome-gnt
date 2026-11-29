@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroveNex Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, plain-spoken startup
+   IDEA: a grove, where every tree is a node and the roots are circuits that connect them
+   PICTURE: a layered night-to-dawn grove scene whose roots glow as a circuit board
+   COLOUR and TYPE: deep forest green field, leaf green support, sunrise amber accent; Inter Tight + Inter
+   LAYOUT: full-bleed green hero with the scene beneath the headline, then white bands, green contact band and footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1a15);--ink:light-dark(#10231c,#e7f1ec);--soft:light-dark(#4a5e56,#a7bcb3);
+  --panel:light-dark(#eef5f1,#12271f);--line:light-dark(#d6e4dc,#22392f);
+  --forest:#0d3b2c;--forest2:#0a2d22;--leaf:#3fa66b;--mint:#bfe8cf;--sun:#ffb547;--sunInk:#3a2300}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--forest2) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;opacity:.85;padding:10px 2px;font-weight:500}
+.links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.sun{background:var(--sun);color:var(--sunInk)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--forest2),var(--forest) 70%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em;max-width:16ch;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p{color:#cfe5da;font-size:18px;max-width:56ch;margin:18px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.scene{display:block;width:100%;max-width:1240px;height:auto;margin:36px auto 0}
+.pulse{stroke-dasharray:6 14;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.values{display:grid;gap:14px}
+.value{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:16px;background:var(--panel)}
+.value svg{width:48px;height:48px}
+.value p{color:var(--soft);margin-top:4px}
+
+/* services */
+.svc{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:44px;height:44px}
+.card p{color:var(--soft)}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:40px;position:relative}
+.step{padding:0 20px 0 0;position:relative}
+.step .dot{width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font:700 18px "Inter Tight",sans-serif;position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:22px;left:44px;right:0;height:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step h3{margin-top:16px}
+.step p{color:var(--soft);margin-top:6px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;margin-top:36px}
+.why div{border-top:2px solid var(--leaf);padding-top:16px}
+.why p{color:var(--soft);margin-top:8px}
+
+/* contact */
+.contact{background:var(--forest);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact .lead{color:#cfe5da}
+form{background:#fff;color:#10231c;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid #c9d8d0;border-radius:12px;background:#fff;color:#10231c;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.note{font-size:14px;color:#4a5e56}
+.ok{display:none;background:#e5f5eb;color:#0d3b2c;border-radius:12px;padding:14px;font-weight:500}
+.ok.show{display:block}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+
+footer{background:var(--forest2);color:#a9c6b8;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .links a{color:#cfe5da}
+footer .logo{color:#fff;margin:0}
+
+@media(max-width:800px){.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.row2{grid-template-columns:minmax(0,1fr)}.step{padding:0 0 28px}.step::before{display:none}.hero h1{font-size:clamp(36px,10vw,48px)}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="9" fill="#3fa66b"/><circle cx="16" cy="11" r="9" fill="url(#lg)"/><path d="M16 14v14M16 22l-6 5M16 22l6 5" stroke="#bfe8cf" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="10" cy="27" r="2" fill="#ffb547"/><circle cx="22" cy="27" r="2" fill="#ffb547"/><defs><radialGradient id="lg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bfe8cf" stop-opacity=".7"/><stop offset="1" stop-color="#bfe8cf" stop-opacity="0"/></radialGradient></defs></svg>
+      GroveNex Tech
+    </a>
+    <div class="links">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#why">Why us</a>
+    </div>
+    <a class="btn sun" href="#contact">Let's talk</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Technology that grows <em>with you</em></h1>
+  <p>GroveNex Tech is a young studio that designs and builds software, cloud platforms and AI tools for teams that are ready to grow. Small roots today, a whole grove tomorrow.</p>
+  <div class="cta">
+    <a class="btn sun" href="#contact">Start a project</a>
+    <a class="btn ghost" href="#services">See what we do</a>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1240 380" role="img" aria-label="An illustrated grove of trees whose glowing roots connect like a circuit board">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b2c" stop-opacity="0"/><stop offset="1" stop-color="#1b5a40"/></linearGradient>
+      <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd28a"/><stop offset=".5" stop-color="#ffb547" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+      <radialGradient id="crown" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7fd39f"/><stop offset=".55" stop-color="#3fa66b"/><stop offset="1" stop-color="#1f6e46"/></radialGradient>
+      <radialGradient id="crownB" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#3fa66b"/><stop offset="1" stop-color="#174f37"/></radialGradient>
+      <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a2b"/><stop offset="1" stop-color="#0a2d22"/></linearGradient>
+      <g id="tree"><rect x="-7" y="-10" width="14" height="80" rx="5" fill="#2a4a3b"/><rect x="-7" y="-10" width="5" height="80" rx="2.5" fill="#3b6450"/><circle r="58" cy="-50" fill="url(#crown)"/><circle r="34" cx="-36" cy="-20" fill="url(#crown)"/><circle r="38" cx="38" cy="-24" fill="url(#crown)"/></g>
+      <g id="treeB"><rect x="-5" y="-6" width="10" height="56" rx="4" fill="#1f3c30"/><circle r="40" cy="-36" fill="url(#crownB)"/><circle r="24" cx="-26" cy="-12" fill="url(#crownB)"/><circle r="26" cx="26" cy="-14" fill="url(#crownB)"/></g>
+    </defs>
+    <rect width="1240" height="380" fill="url(#sky)"/>
+    <circle cx="930" cy="150" r="150" fill="url(#sunG)"/>
+    <circle cx="930" cy="150" r="46" fill="#ffc56a"/>
+    <path d="M0 250 Q 180 205 360 236 T 760 226 T 1240 232 V 380 H 0Z" fill="#164a35"/>
+    <use href="#treeB" x="120" y="214"/><use href="#treeB" x="420" y="210"/><use href="#treeB" x="700" y="214"/><use href="#treeB" x="1040" y="212"/><use href="#treeB" x="1180" y="220"/>
+    <rect y="262" width="1240" height="118" fill="url(#soil)"/>
+    <rect y="262" width="1240" height="3" fill="#3fa66b" opacity=".6"/>
+    <!-- circuit roots -->
+    <g fill="none" stroke="#3fa66b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path id="r1" d="M260 270 V300 H420 V330 H620"/>
+      <path d="M620 270 V330"/>
+      <path d="M620 330 H820 V300 H980 V270"/>
+      <path d="M260 300 H140 V340 H40"/>
+      <path d="M980 300 H1100 V345 H1210"/>
+      <path d="M420 330 V360 H760 V330"/>
+    </g>
+    <g fill="none" stroke="#ffd28a" stroke-width="3" stroke-linecap="round" class="pulse">
+      <path d="M260 270 V300 H420 V330 H620"/>
+      <path d="M620 330 H820 V300 H980 V270"/>
+      <path d="M980 300 H1100 V345 H1210"/>
+      <path d="M260 300 H140 V340 H40"/>
+    </g>
+    <g fill="#ffb547" stroke="#0a2d22" stroke-width="3">
+      <circle cx="420" cy="300" r="7"/><circle cx="620" cy="330" r="9"/><circle cx="820" cy="330" r="7"/><circle cx="40" cy="340" r="7"/><circle cx="1210" cy="345" r="7"/><circle cx="420" cy="360" r="6"/><circle cx="760" cy="360" r="6"/><circle cx="140" cy="300" r="6"/><circle cx="1100" cy="300" r="6"/>
+    </g>
+    <use href="#tree" x="260" y="200"/>
+    <use href="#tree" x="620" y="190" transform="translate(620 190) scale(1.25) translate(-620 -190)"/>
+    <use href="#tree" x="980" y="202"/>
+  </svg>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>A small team planting big ideas</h2>
+      <p class="lead">We started GroveNex Tech because good technology should feel like a living thing: it takes root in your business, adapts as you change and keeps getting stronger. We pair careful engineering with clear communication, so you always know what's being built and why.</p>
+      <p class="lead">Whether you're launching your first product or modernising a system that's outgrown itself, we work alongside you from the first sketch to the day it ships, and long after.</p>
+    </div>
+    <div class="values">
+      <div class="value">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e1f3e8"/><path d="M24 36V22M24 26c-6 0-9-4-9-9 5 0 9 3 9 9zm0-2c0-6 4-9 10-9 0 6-4 9-10 9z" fill="#3fa66b" stroke="#0d3b2c" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div><h3>Grow sustainably</h3><p>Code and infrastructure built to scale cleanly, not just ship fast.</p></div>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff1db"/><circle cx="16" cy="24" r="5" fill="#ffb547" stroke="#3a2300" stroke-width="2"/><circle cx="32" cy="16" r="5" fill="#ffb547" stroke="#3a2300" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#ffb547" stroke="#3a2300" stroke-width="2"/><path d="M21 22l6-4M21 26l6 4" stroke="#3a2300" stroke-width="2"/></svg>
+        <div><h3>Stay connected</h3><p>Open, honest collaboration with weekly demos and no black boxes.</p></div>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e1f3e8"/><path d="M14 30l7-7 5 5 9-10" fill="none" stroke="#0d3b2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="18" r="3" fill="#3fa66b"/></svg>
+        <div><h3>Measure what matters</h3><p>Every feature tied to a goal you care about, tracked from day one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <p class="lead">Four ways we help teams put down roots and reach higher.</p>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <p class="lead">A simple path from idea to impact, with a check-in at every step.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band svc" id="why">
+  <div class="wrap">
+    <h2>Why teams choose GroveNex</h2>
+    <div class="why" id="whyList"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's grow something together</h2>
+      <p class="lead">Tell us a little about your idea and we'll get back to you with next steps. No pressure, no jargon.</p>
+      <p class="lead">Prefer email or a call? Our direct contact details are coming soon.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="row2">
+        <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="topic">What can we help with?
+        <select id="topic" name="topic">
+          <option>Web or mobile app</option><option>Cloud and DevOps</option><option>AI and data</option><option>Product design</option><option>Something else</option>
+        </select>
+      </label>
+      <label for="msg">Project details<textarea id="msg" name="msg" placeholder="A few lines about your goals, timeline and budget"></textarea></label>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn sun" type="submit">Send message</button>
+      <p class="note">This preview form isn't connected to an inbox yet, so nothing is sent.</p>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">GroveNex Tech</span>
+    <div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact</a></div>
+    <span>© <span id="yr">2026</span> GroveNex Tech. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+{
+const ic={
+  app:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e1f3e8"/><rect x="13" y="9" width="18" height="26" rx="4" fill="none" stroke="#0d3b2c" stroke-width="2.4"/><circle cx="22" cy="30" r="1.8" fill="#3fa66b"/></svg>',
+  cloud:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e1f3e8"/><path d="M15 30h15a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0 0 10z" fill="#3fa66b" stroke="#0d3b2c" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+  ai:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff1db"/><circle cx="22" cy="22" r="7" fill="#ffb547" stroke="#3a2300" stroke-width="2.2"/><path d="M22 9v6M22 29v6M9 22h6M29 22h6M13 13l4 4M27 27l4 4M31 13l-4 4M13 31l4-4" stroke="#3a2300" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  design:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#e1f3e8"/><path d="M12 32l4-1 14-14-3-3-14 14z" fill="#3fa66b" stroke="#0d3b2c" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 14l3-3 3 3-3 3" fill="none" stroke="#0d3b2c" stroke-width="2.2" stroke-linejoin="round"/></svg>'
+};
+const services=[
+  {i:'app',t:'Web and mobile apps',d:'Fast, accessible products your customers enjoy using.',l:['Web platforms and dashboards','iOS and Android apps','APIs and integrations']},
+  {i:'cloud',t:'Cloud and DevOps',d:'Reliable infrastructure that scales when you do.',l:['Cloud migration and setup','CI/CD pipelines','Monitoring and cost tuning']},
+  {i:'ai',t:'AI and data',d:'Practical automation and insight from the data you already have.',l:['AI assistants and chatbots','Data pipelines and reporting','Workflow automation']},
+  {i:'design',t:'Product design',d:'From rough idea to a tested, polished experience.',l:['Discovery workshops','UX research and prototypes','Design systems']}
+];
+const steps=[
+  {t:'Discover',d:'We learn your goals, users and constraints, then agree on what success looks like.'},
+  {t:'Design',d:'Clickable prototypes and a clear plan, so you can see it before we build it.'},
+  {t:'Build',d:'Short sprints with weekly demos. You see real progress, early and often.'},
+  {t:'Grow',d:'Launch, measure and improve. We stay on to support and scale what we built.'}
+];
+const why=[
+  {t:'Startup speed, senior care',d:'We move quickly without cutting corners on quality, security or testing.'},
+  {t:'One team, end to end',d:'Strategy, design, engineering and support under one roof, with one point of contact.'},
+  {t:'Clear, fair pricing',d:'Transparent estimates and flexible engagement models that fit your stage.'},
+  {t:'Modern, proven stack',d:'We choose well-supported tools so your product is easy to hire for and maintain.'},
+  {t:'You own everything',d:'Your code, your data, your accounts. Full handover whenever you need it.'},
+  {t:'Here for the long run',d:'We measure success by how well your product grows after launch.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('svcGrid').innerHTML=services.map(s=>`<article class="card">${ic[s.i]}<h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('steps').innerHTML=steps.map((s,n)=>`<div class="step"><div class="dot">${n+1}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+document.getElementById('whyList').innerHTML=why.map(w=>`<div><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const form=document.getElementById('form'),err=document.getElementById('err'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nI=document.getElementById("name"),eI=document.getElementById("email"),name=nI.value.trim(),email=eI.value.trim();
+  if(!name){err.textContent='Please add your name.';nI.focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Please enter a valid email address.';eI.focus();return}
+  err.textContent='';
+  ok.innerHTML=`Thanks, ${esc(name)}! This is a preview, so your message wasn't sent. Once the form is connected, we'll reply to ${esc(email)}.`;
+  ok.classList.add('show');
+});
+}
+</script>
+</body>
+</html>
